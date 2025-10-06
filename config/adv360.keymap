@@ -70,6 +70,14 @@
           hold-trigger-key-positions = <KEYS_L THUMBS_LEFT>; // List of keys on the left side of the keyboard
           hold-trigger-on-release;
       };
+
+      swap_space: tap_dance_triple_toggle_swap {
+          compatible = "zmk,behavior-tap-dance";
+          label = "TD_TRIPLE_TOG_SWAP";
+          #binding-cells = <0>;
+          tapping-term-ms = <250>;
+          bindings = <&kp CAPS>, <&kp CAPS>, <&tog 4>;
+      };
     };
 
   keymap {
@@ -78,7 +86,7 @@
     default_layer {
       display-name = "Base";
       bindings = <
-        &kp CAPS &kp N1    &kp N2   &kp N3   &kp N4     &kp N5 &tog 1                                                           &mo 3 &kp N6 &kp N7 &kp N8    &kp N9   &kp N0   &kp MINUS
+        &swap_space &kp N1    &kp N2   &kp N3   &kp N4     &kp N5 &tog 1                                                           &mo 3 &kp N6 &kp N7 &kp N8    &kp N9   &kp N0   &kp MINUS
         &kp TAB   &kp Q     &kp W    &kp E    &kp R      &kp T  &none                                                            &kp F12 &kp Y  &kp U  &kp I     &kp O    &kp P    &kp BSLH
         &kp ESC   &hml LGUI A     &hml LALT S    &hml LSHFT D    &hml LCTRL F      &kp G  &none           &kp LCTRL &kp LALT &kp LGUI  &kp RCTRL           &kp MINUS &kp H  &hmr RCTRL J  &hmr RSHFT K     &hmr RALT L    &hmr RGUI SEMI &kp SQT
         &kp LSHFT &kp Z     &kp X    &kp C    &kp V      &kp B                            &kp HOME &kp PG_UP                           &kp N  &kp M  &kp COMMA &kp DOT  &kp FSLH &kp RSHFT
@@ -115,9 +123,17 @@
         &none &none        &none        &none        &none                                       &none &none &none &none      &bl BL_TOG &rgb_ug RGB_TOG                                     &bl BL_INC   &bl BL_DEC   &none &none &none
       >;
     };
+
+    // This layer is identical to default, except space and backspace are swapped. It is activated with ESC tap-dance (triple)
     extra1 { 
       display-name = "Red";    
-      status = "reserved";
+      bindings = <
+        &trans &kp N1    &kp N2   &kp N3   &kp N4     &kp N5 &tog 1                                                           &mo 3 &kp N6 &kp N7 &kp N8    &kp N9   &kp N0   &kp MINUS
+        &kp TAB   &kp Q     &kp W    &kp E    &kp R      &kp T  &none                                                            &kp F12 &kp Y  &kp U  &kp I     &kp O    &kp P    &kp BSLH
+        &kp ESC   &hml LGUI A     &hml LALT S    &hml LSHFT D    &hml LCTRL F      &kp G  &none           &kp LCTRL &kp LALT &kp LGUI  &kp RCTRL           &kp MINUS &kp H  &hmr RCTRL J  &hmr RSHFT K     &hmr RALT L    &hmr RGUI SEMI &kp SQT
+        &kp LSHFT &kp Z     &kp X    &kp C    &kp V      &kp B                            &kp HOME &kp PG_UP                           &kp N  &kp M  &kp COMMA &kp DOT  &kp FSLH &kp RSHFT
+        &mo 2     &kp GRAVE &kp EQUAL &kp LEFT &kp RIGHT                &kp SPACE &kp DEL   &kp END  &kp PG_DN &kp ENTER &kp BSPC              &kp UP &kp DOWN  &kp LBKT &kp RBKT &mo 2
+      >;
     };
 
     extra2 { 
